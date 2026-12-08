@@ -1,13 +1,16 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../core/session/session_guard.dart';
 import '../data/models/tmdb_movie_dto.dart';
+import '../data/services/app_info_service.dart';
 import '../data/services/favorite_api_service.dart';
 import '../data/services/member_api_service.dart';
 import '../data/services/rating_api_service.dart';
 import '../data/services/tmdb_movie_service.dart';
+import '../screens/about_screen.dart';
 import '../screens/button_width_demo_screen.dart';
 import '../screens/favorites_screen.dart';
 import '../screens/home_screen.dart';
@@ -22,6 +25,7 @@ import '../screens/profile_edit_screen.dart';
 import '../screens/sign_up_screen.dart';
 import '../screens/start_screen.dart';
 import '../theme/app_text_styles.dart';
+import '../view_models/about_view_model.dart';
 import '../view_models/auth_view_model.dart';
 import '../view_models/favorite_detail_view_model.dart';
 import '../view_models/favorites_view_model.dart';
@@ -42,7 +46,12 @@ class AppRouter {
   static final rootNavigatorKey = GlobalKey<NavigatorState>();
 
   // 로그인 전에도 들어갈 수 있는 공개 화면
-  static const publicPaths = {'/login', '/register', '/dev/buttons'};
+  // /dev/buttons는 debug 빌드에서만 라우트가 있으므로 공개 목록에도 debug에서만 넣음
+  static const publicPaths = {
+    '/login',
+    '/register',
+    if (kDebugMode) '/dev/buttons',
+  };
 
   // 앱 전체에서 한 번만 생성 (main.dart의 State에서) — AuthViewModel이 바뀌면 redirect 재계산
   static GoRouter createRouter(AuthViewModel auth) => GoRouter(
@@ -63,11 +72,12 @@ class AppRouter {
         path: '/register',
         builder: (context, state) => const SignUpScreen(),
       ),
-      // 개발용 버튼 데모 화면 (ShellRoute 밖)
-      GoRoute(
-        path: '/dev/buttons',
-        builder: (context, state) => const ButtonWidthDemoScreen(),
-      ),
+      // 개발용 버튼 데모 화면 (ShellRoute 밖) — debug 빌드에서만 등록, release·profile에는 없음
+      if (kDebugMode)
+        GoRoute(
+          path: '/dev/buttons',
+          builder: (context, state) => const ButtonWidthDemoScreen(),
+        ),
       // 하단 NavigationBar가 있는 탭 화면들 — MainScreen이 공통 껍데기
       ShellRoute(
         builder: (context, state, child) => MainScreen(
@@ -102,6 +112,17 @@ class AppRouter {
             path: '/my',
             builder: (context, state) => const MyPageScreen(),
             routes: [
+              // 앱 정보(버전·TMDB 출처) — root Navigator에 띄움 → 하단 NavigationBar 없이 표시
+              GoRoute(
+                path: 'about',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (context, state) =>
+                    ChangeNotifierProvider<AboutViewModel>(
+                  create: (context) =>
+                      AboutViewModel(context.read<AppInfoService>())..load(),
+                  child: const AboutScreen(),
+                ),
+              ),
               // 프로필 수정 — root Navigator에 띄움 → 하단 NavigationBar 없이 표시, pop하면 마이 탭으로
               GoRoute(
                 path: 'profile/edit',
