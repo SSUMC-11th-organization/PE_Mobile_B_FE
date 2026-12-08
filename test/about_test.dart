@@ -65,6 +65,10 @@ void main() {
     expect(find.text('버전 1.0.0 (1)'), findsOneWidget);
     expect(find.text(AboutScreen.tmdbNotice), findsOneWidget);
     expect(
+      find.image(const AssetImage('assets/logos/tmdb_logo.png')),
+      findsOneWidget,
+    );
+    expect(
       AboutScreen.tmdbNotice,
       'This product uses the TMDB API but is not endorsed or certified by TMDB.',
     );

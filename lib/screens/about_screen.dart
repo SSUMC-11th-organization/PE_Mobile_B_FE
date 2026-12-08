@@ -44,7 +44,16 @@ class AboutScreen extends StatelessWidget {
             const SizedBox(height: 24),
             const Text('데이터 출처', style: AppTextStyles.titleMedium),
             const SizedBox(height: 12),
-            // TMDB 로고는 assets/logos/tmdb_logo.png가 준비되면 이 문구 위에 추가
+            // TMDB 공식 로고 — 폭만 지정해 원본 비율 유지
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Image.asset(
+                'assets/logos/tmdb_logo.png',
+                width: 84,
+                semanticLabel: 'TMDB 로고',
+              ),
+            ),
+            const SizedBox(height: 12),
             const Text(tmdbNotice, style: AppTextStyles.bodyMedium),
           ],
         ),
