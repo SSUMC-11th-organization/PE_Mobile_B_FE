@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:jay/screens/about_screen.dart';
 import 'package:jay/view_models/auth_view_model.dart';
 import 'package:jay/widgets/common_app_bar.dart';
 import 'package:jay/widgets/edit_profile_button.dart';
@@ -25,6 +25,13 @@ class ProfileScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: '내 프로필',
         actions: [
+          // 10주차: 앱 정보 진입점. 로그아웃 버튼 왼쪽에 둡니다.
+          IconButton(
+            tooltip: '앱 정보',
+            color: AppColors.violet,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           // Required: 로그아웃 → 토큰·member 삭제 → signedOut → Router가 /login으로 이동
           TextButton(
             onPressed: auth.storageCleanUpInProgress ? null : auth.logout,

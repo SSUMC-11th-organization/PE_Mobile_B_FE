@@ -26,7 +26,7 @@ class TmdbMovieService {
         'language': 'ko-KR',
         'include_adult': false,
         'sort_by': 'popularity.desc',
-        if (genreId != null) 'with_genres': genreId,
+        'with_genres': ?genreId,
       },
     );
     return TmdbMoviePageDto.fromJson(response.data as Map<String, dynamic>);
