@@ -51,3 +51,8 @@ app.*.map.json
 /lib/practice/
 # TMDB 환경변수
 .env
+
+# 10주차: Android 서명 파일 (절대 커밋하지 않습니다)
+android/key.properties
+*.jks
+*.keystore
