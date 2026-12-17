@@ -113,6 +113,11 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/icon/app_icon.png"
   remove_alpha_ios: true
+  # Challenge B: Android 8.0+ 어댑티브 아이콘 (배경 단색 + 투명 전경)
+  adaptive_icon_background: "#FAF9F5"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  # 전경 이미지에 안전 영역 여백을 이미 넣었으므로 추가 inset(기본 16%)은 쓰지 않습니다.
+  adaptive_icon_foreground_inset: 0
 
 # 10주차: 네이티브 Splash 생성 설정 (dart run flutter_native_splash:create)
 flutter_native_splash:
