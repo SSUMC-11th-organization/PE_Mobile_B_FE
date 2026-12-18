@@ -8,6 +8,7 @@ import 'core/network/movie_log_client.dart';
 import 'core/session/auth_session_bridge.dart';
 import 'core/session/session_guard.dart';
 import 'core/storage/token_storage.dart';
+import 'data/services/app_info_service.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/favorite_api_service.dart';
 import 'data/services/member_api_service.dart';
@@ -149,6 +150,8 @@ class _MovieLogAppState extends State<MovieLogApp> {
             MovieLogApp.movieLogAuthClient,
           ),
         ),
+        // 10주차 앱 정보 화면 — 설치된 앱의 이름·버전 조회 (package_info_plus)
+        Provider<AppInfoService>(create: (_) => const AppInfoService()),
         // 회원가입으로 받은 학습용 memberId (앱 실행 중 메모리에만 보관) — dispose는 State가 함
         ChangeNotifierProvider<LearningMemberSession>.value(
           value: _learningSession,

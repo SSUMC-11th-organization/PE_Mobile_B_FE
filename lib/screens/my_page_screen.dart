@@ -22,6 +22,12 @@ class MyPageScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: '마이페이지',
         actions: [
+          // 앱 정보(버전·TMDB 출처) — 로그아웃 왼쪽
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: '앱 정보',
+            onPressed: () => context.push('/my/about'),
+          ),
           // 로그아웃 → signedOut이 되면 GoRouter redirect가 /login으로 이동
           IconButton(
             icon: const Icon(Icons.logout),
