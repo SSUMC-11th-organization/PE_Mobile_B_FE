@@ -42,6 +42,7 @@ dependencies:
   dio: ^5.11.1
   provider: ^6.1.5+1
   flutter_secure_storage: ^11.2.0
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
@@ -53,6 +54,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -75,3 +78,21 @@ flutter:
     - family: Manrope
       fonts:
         - asset: assets/fonts/Manrope-VariableFont_wght.ttf
+
+# 10주차: 앱 아이콘 생성 설정. 원본 한 장에서 플랫폼별 크기의 아이콘을 만들어 줌
+# 설정을 바꾼 뒤에는 dart run flutter_launcher_icons 를 다시 실행
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true
+
+# 10주차: 네이티브 Splash(Flutter가 뜨기 전에 OS가 보여 주는 첫 화면) 생성 설정
+# 설정을 바꾼 뒤에는 dart run flutter_native_splash:create 를 다시 실행
+flutter_native_splash:
+  color: "#FAF9F5" # AppColors.warmWhite
+  image: assets/icon/app_icon.png
+  # Android 12 이상은 시스템이 시작 화면을 그려서 위의 color·image가 적용되지 않음.
+  # image를 지정하지 않으면 런처 아이콘이 가운데에 표시됨
+  android_12:
+    color: "#FAF9F5"

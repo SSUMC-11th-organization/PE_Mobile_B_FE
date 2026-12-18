@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 10주차: debug/profile용 Manifest에만 있던 인터넷 권한을 release에도 적용.
+         없으면 release 앱에서만 TMDB·MovieLog API 요청이 실패함 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
-        android:label="movielog"
+        android:label="MovieLog"
         android:usesCleartextTraffic="true"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

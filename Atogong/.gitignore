@@ -49,3 +49,8 @@ app.*.map.json
 
 # TMDB 환경변수
 .env
+
+# 10주차: 릴리스 서명 파일 (Git에 올리지 않음)
+android/key.properties
+*.jks
+*.keystore
