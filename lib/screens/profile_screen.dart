@@ -9,6 +9,7 @@ import '../view_models/auth_view_model.dart';
 import '../view_models/my_ratings_view_model.dart';
 import '../widgets/common_app_bar.dart';
 import '../widgets/stat_item.dart';
+import 'about_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -28,6 +29,11 @@ class ProfileScreen extends StatelessWidget {
         title: '마이페이지',
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            icon: const Icon(Icons.info_outline, color: AppColors.violet),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           IconButton(
             tooltip: '로그아웃',
             icon: const Icon(Icons.logout, color: AppColors.violet),

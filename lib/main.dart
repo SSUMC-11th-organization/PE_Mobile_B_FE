@@ -12,6 +12,7 @@ import 'core/network/tmdb_client.dart';
 import 'core/session/auth_session_bridge.dart';
 import 'core/session/session_guard.dart';
 import 'core/storage/token_storage.dart';
+import 'data/services/app_info_service.dart';
 import 'data/services/auth_api_service.dart';
 import 'data/services/backend_service.dart';
 import 'data/services/favorite_api_service.dart';
@@ -41,6 +42,7 @@ class MovieLogApp extends StatelessWidget {
     this.authApiService,
     this.memberApiService,
     this.favoriteApiService,
+    this.appInfoService,
   });
 
   // 테스트에서 가짜 구현을 주입하기 위한 선택 인자입니다.
@@ -51,6 +53,7 @@ class MovieLogApp extends StatelessWidget {
   final AuthApiService? authApiService;
   final MemberApiService? memberApiService;
   final FavoriteApiService? favoriteApiService;
+  final AppInfoService? appInfoService;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +93,9 @@ class MovieLogApp extends StatelessWidget {
         // 기존 코드와의 호환성을 위한 BackendService 유지
         Provider<BackendService>(
           create: (_) => BackendService(createBackendClient()),
+        ),
+        Provider<AppInfoService>(
+          create: (_) => appInfoService ?? AppInfoService(),
         ),
         ChangeNotifierProvider<AuthViewModel>(
           create: (context) => AuthViewModel(
