@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jay/core/session/session_guard.dart';
 import 'package:jay/data/models/tmdb_movie_dto.dart';
+import 'package:jay/data/services/app_info_service.dart';
 import 'package:jay/data/services/favorite_api_service.dart';
 import 'package:jay/data/services/member_api_service.dart';
 import 'package:jay/data/services/sign_up_service.dart';
 import 'package:jay/data/services/rating_api_service.dart';
 import 'package:jay/data/services/tmdb_movie_service.dart';
+import 'package:jay/screens/about_screen.dart';
 import 'package:jay/screens/edit_profile_screen.dart';
 import 'package:jay/screens/favorite_screen.dart';
 import 'package:jay/screens/login_screen.dart';
@@ -16,6 +18,7 @@ import 'package:jay/screens/movie_search_screen.dart';
 import 'package:jay/screens/my_ratings_screen.dart';
 import 'package:jay/screens/profile_screen.dart';
 import 'package:jay/screens/signup_screen.dart';
+import 'package:jay/view_models/about_view_model.dart';
 import 'package:jay/view_models/auth_view_model.dart';
 import 'package:jay/view_models/edit_profile_view_model.dart';
 import 'package:jay/view_models/favorite_detail_view_model.dart';
@@ -211,6 +214,15 @@ class AppRouter {
                       ),
                     );
                   },
+                ),
+                // 10주차: 앱 정보(버전·TMDB 출처). 최종 경로: /my/about
+                GoRoute(
+                  path: 'about',
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (context, state) => ChangeNotifierProvider(
+                    create: (_) => AboutViewModel(AppInfoService())..load(),
+                    child: const AboutScreen(),
+                  ),
                 ),
                 GoRoute(
                   path: 'profile/edit', // 최종 경로: /my/profile/edit

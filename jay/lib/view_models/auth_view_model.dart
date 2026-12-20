@@ -23,8 +23,8 @@ class AuthViewModel extends ChangeNotifier {
     this._authApi,
     this._memberApi,
     this._storage, {
-    InstallFlag? installFlag,
-  }) : _installFlag = installFlag;
+    this._installFlag,
+  });
 
   final AuthApiService _authApi;
   final MemberApiService _memberApi;
@@ -103,8 +103,9 @@ class AuthViewModel extends ChangeNotifier {
   Future<void> login(String email, String password) async {
     if (_disposed ||
         storageCleanUpInProgress ||
-        status == AuthStatus.authenticating)
+        status == AuthStatus.authenticating) {
       return;
+    }
     status = AuthStatus.authenticating;
     member = null;
     memberStatus = MemberLoadStatus.idle;
@@ -156,8 +157,9 @@ class AuthViewModel extends ChangeNotifier {
       } catch (_) {}
       await _storage.deleteAccessToken();
     } catch (_) {
-      if (_isCurrent(version))
+      if (_isCurrent(version)) {
         message = '저장된 인증 정보를 지우지 못했어요. 앱 재실행 전에 저장소 상태를 확인해 주세요.';
+      }
     } finally {
       storageCleanUpInProgress = false;
       if (_isCurrent(version)) _notify();

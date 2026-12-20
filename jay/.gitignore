@@ -47,9 +47,12 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-/test/widget_test.dart
 /practice/
 /lib/practice/
-/test/rating_dto_test.dart
 # TMDB 환경변수
 .env
+
+# 10주차: Android 서명 파일 (절대 커밋하지 않습니다)
+android/key.properties
+*.jks
+*.keystore
